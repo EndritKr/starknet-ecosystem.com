@@ -16,9 +16,13 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import type { FC } from "react";
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import useSWR from "swr";
 
+import HoverNebula from "../../components/quantum/HoverNebula";
+import DecryptText from "../../components/quantum/DecryptText";
+import PixelGlow from "../../components/quantum/PixelGlow";
+import PixelSkeleton from "../../components/quantum/PixelSkeleton";
 import { useTranslate } from "../../context/TranslateProvider";
 
 // Format large numbers
@@ -31,7 +35,8 @@ function formatNumber(num: number | null | undefined, prefix = "$"): string {
 }
 
 // Mini Sparkline Chart
-function MiniChart({ data, color = "#FF6B35" }: { data: { value: number }[]; color?: string }) {
+function MiniChart({ data, color }: { data: { value: number }[]; color?: string }) {
+  const gradientId = useId();
   if (!data || data.length === 0) return null;
 
   const values = data.map((d) => d.value);
@@ -51,10 +56,18 @@ function MiniChart({ data, color = "#FF6B35" }: { data: { value: number }[]; col
 
   return (
     <svg width={width} height={height} style={{ overflow: "visible" }}>
+      {/* Default stroke follows the nebula: violet -> orange -> cream */}
+      <defs>
+        <linearGradient id={gradientId} x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0" stopColor="#73378C" />
+          <stop offset="0.55" stopColor="#F05A28" />
+          <stop offset="1" stopColor="#FAC882" />
+        </linearGradient>
+      </defs>
       <polyline
         points={points}
         fill="none"
-        stroke={color}
+        stroke={color ?? `url(#${gradientId})`}
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -86,9 +99,21 @@ function MetricCard({
   const isPositive = change !== null && change !== undefined && change >= 0;
 
   return (
-    <Box p={5} border="1px solid" borderColor="whiteAlpha.100" bg="whiteAlpha.025">
+    <Box
+      p={5}
+      border="1px solid"
+      borderColor="whiteAlpha.100"
+      bg="whiteAlpha.025"
+      position="relative"
+      zIndex={0}
+      overflow="hidden"
+      role="group"
+      _hover={{ borderColor: "violet.500" }}
+      transition="border-color 0.2s ease"
+    >
+      <HoverNebula seedKey={label} />
       <Flex justify="space-between" align="flex-start" mb={3}>
-        <Icon as={FontAwesomeIcon} icon={icon} color="accent.500" boxSize={4} />
+        <Icon as={FontAwesomeIcon} icon={icon} color="gray.400" boxSize={4} />
         <ChakraLink href={sourceUrl} isExternal>
           <Text fontSize="9px" color="gray.600" _hover={{ color: "gray.400" }} textTransform="uppercase">
             {source}
@@ -101,19 +126,13 @@ function MetricCard({
       </Text>
 
       {loading ? (
-        <VStack align="flex-start" spacing={2} mt={1} sx={{
-          "@keyframes skeletonPulse": { "0%, 100%": { opacity: 0.4 }, "50%": { opacity: 1 } },
-        }}>
-          <Box w="80%" h="24px" bg="whiteAlpha.100" borderRadius="2px" sx={{
-            animation: "skeletonPulse 1.5s ease-in-out infinite",
-          }} />
-          <Box w="50%" h="14px" bg="whiteAlpha.050" borderRadius="2px" sx={{
-            animation: "skeletonPulse 1.5s ease-in-out 0.2s infinite",
-          }} />
+        <VStack align="flex-start" spacing={2} mt={1}>
+          <PixelSkeleton w="80%" h="24px" />
+          <PixelSkeleton w="50%" h="14px" />
         </VStack>
       ) : (
         <>
-          <Text fontSize="24px" fontWeight="700" color="white" fontFamily="mono" lineHeight="1.2">
+          <Text fontSize="24px" fontWeight="700" color="white" fontFamily="var(--font-geist-pixel-square)" lineHeight="1.2">
             {value}
           </Text>
           {subValue && (
@@ -152,7 +171,7 @@ function DashboardLink({ title, href, tag }: { title: string; href: string; tag?
         px={4}
         border="1px solid"
         borderColor="whiteAlpha.100"
-        _hover={{ borderColor: "accent.500" }}
+        _hover={{ borderColor: "violet.500" }}
         transition="border-color 0.2s ease"
       >
         <Text fontSize="14px" fontWeight="500" color="white">{title}</Text>
@@ -263,7 +282,22 @@ const MetricsPage: FC = () => {
       <meta property="og:description" content={t.metrics?.seo_description || "Real-time Starknet metrics: STRK price, TVL, DEX volume, staking stats, and network health."} />
       <meta property="og:type" content="website" />
     </Head>
-    <Box w="full" bg="black" minH="100vh" pt={32} pb={24}>
+    <Box w="full" bg="black" minH="100vh" pt={32} pb={24} position="relative" zIndex={0}>
+      {/* Pixel nebula glow behind the hero, unique per page */}
+      <PixelGlow
+        top={0}
+        right={0}
+        w={{ base: "100%", md: "60%" }}
+        h="640px"
+        zIndex={-1}
+        seed={11}
+        cell={10}
+        reach={0.6}
+        sx={{
+          maskImage: "linear-gradient(to bottom, black 45%, transparent)",
+          WebkitMaskImage: "linear-gradient(to bottom, black 45%, transparent)",
+        }}
+      />
       {/* Hero */}
       <Box px={{ base: 6, md: 12, lg: 24 }} mb={12}>
         <VStack spacing={4} align="start" maxW="800px">
@@ -288,7 +322,8 @@ const MetricsPage: FC = () => {
             letterSpacing="-0.04em"
           >
             {t.metrics?.hero_title || "Starknet"}
-            <Text as="span" color="accent.500">{t.metrics?.hero_title_accent || " Pulse."}</Text>
+            {" "}
+            <Text as="span" color="accent.500"><DecryptText text={t.metrics?.hero_title_accent || "Pulse."} delay={300} duration={1100} /></Text>
           </Text>
           <Text fontSize="16px" color="gray.500" maxW="500px" lineHeight="1.6">
             {t.metrics?.hero_description || "Live ecosystem snapshots sourced across the network. Data updates on each page load."}
@@ -299,7 +334,7 @@ const MetricsPage: FC = () => {
       {/* STRK Token Section */}
       <Box px={{ base: 6, md: 12, lg: 24 }} mb={12}>
         <Flex align="center" gap={4} mb={6}>
-          <Box w="3px" h="24px" bg="accent.500" />
+          <Box w="8px" h="8px" bg="accent.500" />
           <Text fontSize="lg" fontWeight="700" color="white">{t.metrics?.strk_token || "$STRK Token"}</Text>
           <ChakraLink href="https://www.coingecko.com/en/coins/starknet" isExternal>
             <Text fontSize="11px" color="gray.600" _hover={{ color: "gray.400" }}>CoinGecko</Text>
@@ -313,7 +348,7 @@ const MetricsPage: FC = () => {
               {t.metrics?.current_price || "Current Price"}
             </Text>
             <HStack align="baseline" spacing={3} mb={3}>
-              <Text fontSize="40px" fontWeight="700" color="white" fontFamily="mono">
+              <Text fontSize="40px" fontWeight="700" color="white" fontFamily="var(--font-geist-pixel-square)">
                 ${strkData?.starknet?.usd?.toFixed(4) || "---"}
               </Text>
               {strkData?.starknet?.usdPriceChangePercentage24h && (
@@ -389,7 +424,7 @@ const MetricsPage: FC = () => {
       {/* Network & DeFi Stats */}
       <Box px={{ base: 6, md: 12, lg: 24 }} mb={12}>
         <Flex align="center" gap={4} mb={6}>
-          <Box w="3px" h="24px" bg="accent.500" />
+          <Box w="8px" h="8px" bg="accent.500" />
           <Text fontSize="lg" fontWeight="700" color="white">{t.metrics?.network_defi || "Network & DeFi"}</Text>
           <ChakraLink href="https://defillama.com/chain/Starknet" isExternal>
             <Text fontSize="11px" color="gray.600" _hover={{ color: "gray.400" }}>DefiLlama</Text>
@@ -452,7 +487,7 @@ const MetricsPage: FC = () => {
       {/* Staking Section */}
       <Box px={{ base: 6, md: 12, lg: 24 }} mb={12}>
         <Flex align="center" gap={4} mb={6}>
-          <Box w="3px" h="24px" bg="accent.500" />
+          <Box w="8px" h="8px" bg="accent.500" />
           <Text fontSize="lg" fontWeight="700" color="white">{t.metrics?.staking || "Staking"}</Text>
           <ChakraLink href="https://dashboard.endur.fi" isExternal>
             <Text fontSize="11px" color="gray.600" _hover={{ color: "gray.400" }}>Endur.fi</Text>
@@ -526,13 +561,13 @@ const MetricsPage: FC = () => {
             border="1px solid"
             borderColor="whiteAlpha.100"
             borderTop="none"
-            _hover={{ borderColor: "accent.500", bg: "whiteAlpha.025" }}
+            _hover={{ borderColor: "violet.500", bg: "violet.50" }}
             transition="all 0.2s ease"
           >
             <Text fontSize="13px" color="gray.400">
               {t.metrics?.view_staking_dashboard || "View full staking dashboard with validators, APY breakdown, and delegation tools"}
             </Text>
-            <Icon as={FontAwesomeIcon} icon={faExternalLinkAlt} color="accent.500" boxSize={3} />
+            <Icon as={FontAwesomeIcon} icon={faExternalLinkAlt} color="gray.400" boxSize={3} />
           </Flex>
         </ChakraLink>
       </Box>
@@ -542,8 +577,8 @@ const MetricsPage: FC = () => {
         <Text fontSize="lg" fontWeight="700" color="white" mb={4}>{t.metrics?.more_dashboards || "More Dashboards"}</Text>
         <Grid templateColumns={{ base: "1fr", md: "repeat(2, 1fr)", lg: "repeat(4, 1fr)" }} gap={0}>
           <DashboardLink title="avnu Markets" href="https://app.avnu.fi/market" tag="Trading" />
-          <DashboardLink title="L2Beat" href="https://l2beat.com/scaling/projects/starknet" tag="Security" />
-          <DashboardLink title="GrowThePie" href="https://www.growthepie.xyz/chains/starknet" tag="Analytics" />
+          <DashboardLink title="ETHBEAT (ex-L2Beat)" href="https://ethbeat.org/layer2s/projects/starknet" tag="Security" />
+          <DashboardLink title="GrowThePie" href="https://www.growthepie.com/chains/starknet" tag="Analytics" />
           <DashboardLink title="Voyager Explorer" href="https://voyager.online/" tag="Explorer" />
         </Grid>
       </Box>

@@ -13,6 +13,9 @@ import { allProjects as staticProjects } from "../../../data/ecosystem";
 import ProjectsInfos from "../../components/project/ProjectsInfos";
 import { EcosystemApi } from "../../services/ecosystem-api.service";
 import { ProjectAvatar } from "../../components/project/ProjectAvatar";
+import { hashSeed } from "../../components/quantum/nebula";
+import PixelGlow from "../../components/quantum/PixelGlow";
+import StatusPill from "../../components/quantum/StatusPill";
 import FourOhFour from "../404";
 
 interface ProjectPageProps {
@@ -23,6 +26,11 @@ interface ProjectPageProps {
 // Broad technical buckets can overpower business-category relevance (e.g. "defi").
 // Prefer specific tags when available for "related projects".
 const GENERIC_RELATED_TAGS = new Set(["all", "infrastructure", "tools", "security"]);
+// Fallback banner for projects without an X banner: a unique pixel nebula per project
+function ProjectNebula({ seed }: { seed: number }) {
+  return <PixelGlow inset={0} w="full" h="full" seed={seed} cell={8} reach={0.62} animate={false} />;
+}
+
 const ProjectPage: FC<ProjectPageProps> = ({ project, relatedProjects }) => {
   const router = useRouter();
   const currentLocale = router.locale || "en";
@@ -86,36 +94,72 @@ const ProjectPage: FC<ProjectPageProps> = ({ project, relatedProjects }) => {
           </HStack>
         </ChakraLink>
 
-        {/* Banner */}
-        <Box w="full" overflow="hidden" mb={8}>
-          <Image
-            src={project.network?.twitterBanner ?? `/logos/${project.image}`}
-            alt={`${project.name} banner`}
-            width="full"
-            objectFit="cover"
-            height="220px"
-            fallback={
-              <Box h="220px" w="full" bg="whiteAlpha.050" border="1px solid" borderColor="whiteAlpha.100" />
-            }
-          />
+        {/* Banner: the project's X banner, or its own pixel nebula (seeded by its id) when it has none */}
+        <Box
+          position="relative"
+          w="full"
+          h={{ base: "160px", md: "220px" }}
+          overflow="hidden"
+          border="1px solid"
+          borderColor="whiteAlpha.100"
+          bg="#0B0B0E"
+        >
+          {project.network?.twitterBanner ? (
+            <Image
+              src={project.network.twitterBanner}
+              alt={`${project.name} banner`}
+              w="full"
+              h="full"
+              objectFit="cover"
+              fallback={<ProjectNebula seed={hashSeed(project.id)} />}
+            />
+          ) : (
+            <ProjectNebula seed={hashSeed(project.id)} />
+          )}
+          {project.tags?.[0] && (
+            <Text
+              position="absolute"
+              top={4}
+              right={4}
+              h="30px"
+              px={4}
+              display="inline-flex"
+              alignItems="center"
+              border="1px solid"
+              borderColor="whiteAlpha.300"
+              borderRadius="full"
+              bg="rgba(11, 11, 14, 0.8)"
+              fontSize="11px"
+              color="gray.300"
+              textTransform="uppercase"
+              letterSpacing="0.16em"
+            >
+              {project.tags[0]}
+            </Text>
+          )}
         </Box>
 
         {/* Header */}
         <Flex
           direction={{ base: "column", md: "row" }}
-          align={{ base: "start", md: "center" }}
+          align={{ base: "start", md: "flex-end" }}
           justify="space-between"
           gap={6}
           mb={8}
+          mt={{ base: -8, md: -12 }}
+          px={{ base: 4, md: 6 }}
+          position="relative"
         >
-          <HStack spacing={4}>
+          <HStack spacing={5} align="flex-start">
             <ProjectAvatar
               size="xl"
               project={project}
               borderRadius="0"
+              border="4px solid #0B0B0E"
+              bg="#0B0B0E"
             />
-            <VStack align="start" spacing={1}>
-              <HStack spacing={3}>
+            <VStack align="start" spacing={2} pt={{ base: 10, md: 14 }}>
+              <HStack spacing={3} flexWrap="wrap">
                 <Text
                   fontSize="2xl"
                   fontWeight="700"
@@ -123,26 +167,10 @@ const ProjectPage: FC<ProjectPageProps> = ({ project, relatedProjects }) => {
                   letterSpacing="-0.02em"
                 >
                   {project.name}
+                  <Text as="span" color="accent.500">.</Text>
                 </Text>
-                {project.isLive && (
-                  <Flex align="center" gap={2}>
-                    <Box
-                      w="6px"
-                      h="6px"
-                      borderRadius="full"
-                      bg="#22C55E"
-                      boxShadow="0 0 10px #22C55E"
-                    />
-                    <Text fontSize="10px" color="gray.500" textTransform="uppercase" letterSpacing="0.1em">
-                      Live
-                    </Text>
-                  </Flex>
-                )}
-                {!project.isLive && project.isTestnetLive && (
-                  <Text fontSize="10px" color="#FFFF00" textTransform="uppercase" letterSpacing="0.1em">
-                    Testnet
-                  </Text>
-                )}
+                {project.isLive && <StatusPill color="#22C55E" glow label="Live" />}
+                {!project.isLive && project.isTestnetLive && <StatusPill color="#FAC882" label="Testnet" />}
               </HStack>
               {twitterHandle && (
                 <Text fontSize="sm" color="gray.500">
@@ -166,7 +194,7 @@ const ProjectPage: FC<ProjectPageProps> = ({ project, relatedProjects }) => {
                   justifyContent="center"
                   color="gray.500"
                   transition="all 0.2s ease"
-                  _hover={{ borderColor: "accent.500", color: "accent.500" }}
+                  _hover={{ borderColor: "violet.500", color: "white" }}
                 >
                   <Icon as={FontAwesomeIcon} icon={link.icon} boxSize={4} />
                 </Box>
@@ -257,6 +285,7 @@ const ProjectPage: FC<ProjectPageProps> = ({ project, relatedProjects }) => {
           <Box mt={16} pt={12} borderTop="1px solid" borderColor="whiteAlpha.100">
             <Text fontSize="lg" fontWeight="700" color="white" mb={6} letterSpacing="-0.02em">
               Related Projects
+              <Text as="span" color="accent.500">.</Text>
             </Text>
             <Grid templateColumns={{ base: "1fr", md: "repeat(2, 1fr)", lg: "repeat(3, 1fr)" }} gap={0}>
               {relatedProjects.map((related) => (
@@ -271,7 +300,7 @@ const ProjectPage: FC<ProjectPageProps> = ({ project, relatedProjects }) => {
                     borderColor="whiteAlpha.100"
                     align="center"
                     gap={4}
-                    _hover={{ borderColor: "accent.500", bg: "whiteAlpha.025" }}
+                    _hover={{ borderColor: "violet.500", bg: "violet.50" }}
                     transition="all 0.2s ease"
                     cursor="pointer"
                   >
@@ -319,6 +348,12 @@ export const getServerSideProps: GetServerSideProps<ProjectPageProps> = async (
         return { props: { project: staticProject, relatedProjects: [] } };
       }
       return { notFound: true };
+    }
+
+    // The API sync can drop a banner set in data/ecosystem.ts: fall back to the static one
+    const staticBanner = staticProjects.find((p) => p.id === projectId)?.network?.twitterBanner;
+    if (!project.network?.twitterBanner && staticBanner) {
+      project.network = { ...project.network, twitterBanner: staticBanner };
     }
 
     // Fetch related projects by matching tags

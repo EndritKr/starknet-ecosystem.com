@@ -7,6 +7,9 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import type { NextPage } from "next";
 import Head from "next/head";
 
+import HoverNebula from "../../components/quantum/HoverNebula";
+import DecryptText from "../../components/quantum/DecryptText";
+import PixelGlow from "../../components/quantum/PixelGlow";
 import { useTranslate } from "../../context/TranslateProvider";
 
 // Job Board Card
@@ -34,14 +37,17 @@ function JobBoardCard({
         border="1px solid"
         borderColor={primary ? "accent.500" : "whiteAlpha.100"}
         position="relative"
+        zIndex={0}
+        overflow="hidden"
         cursor="pointer"
         role="group"
         _hover={{
-          borderColor: primary ? "accent.400" : "accent.500",
+          borderColor: primary ? "accent.400" : "violet.500",
           transform: "translateY(-4px)",
         }}
         transition="all 0.2s ease"
       >
+        {!primary && <HoverNebula seedKey={title} />}
         {/* Label */}
         <Text
           fontSize="10px"
@@ -96,7 +102,7 @@ const JobsPage: NextPage = () => {
     {
       title: t.jobs?.board_starknet_foundation_title || "Starknet Foundation",
       description: t.jobs?.board_starknet_foundation_desc || "Core positions at the Starknet Foundation. Marketing, partnerships, ecosystem development.",
-      href: "https://www.starknet.io/careers#jobs",
+      href: "https://www.starknet.org/careers#jobs",
       label: t.jobs?.official || "Official",
       primary: true,
     },
@@ -123,7 +129,22 @@ const JobsPage: NextPage = () => {
       <meta property="og:description" content={t.jobs?.seo_description || "Join the teams building Starknet. Core protocol, DeFi, gaming, and infrastructure roles."} />
       <meta property="og:type" content="website" />
     </Head>
-    <Box w="full" bg="black" minH="100vh" pt={32} pb={24} px={{ base: 6, md: 12, lg: 24 }}>
+    <Box w="full" bg="black" minH="100vh" pt={32} pb={24} px={{ base: 6, md: 12, lg: 24 }} position="relative" zIndex={0}>
+      {/* Pixel nebula glow behind the hero, unique per page */}
+      <PixelGlow
+        top={0}
+        right={0}
+        w={{ base: "100%", md: "60%" }}
+        h="640px"
+        zIndex={-1}
+        seed={37}
+        cell={10}
+        reach={0.6}
+        sx={{
+          maskImage: "linear-gradient(to bottom, black 45%, transparent)",
+          WebkitMaskImage: "linear-gradient(to bottom, black 45%, transparent)",
+        }}
+      />
       {/* Hero Section */}
       <VStack spacing={6} align="start" mb={20} maxW="800px">
         <Flex align="center" gap={3}>
@@ -149,7 +170,7 @@ const JobsPage: NextPage = () => {
           {t.jobs?.hero_title_1 || "Build the future"}
           <br />
           <Text as="span" color="accent.500">
-            {t.jobs?.hero_title_2 || "with us."}
+            <DecryptText text={t.jobs?.hero_title_2 || "with us."} delay={300} duration={1100} />
           </Text>
         </Text>
         <Text
@@ -208,7 +229,7 @@ const JobsPage: NextPage = () => {
 
       {/* Job Boards */}
       <Flex align="center" gap={4} mb={6}>
-        <Box w="3px" h="24px" bg="accent.500" />
+        <Box w="8px" h="8px" bg="accent.500" />
         <Text
           fontSize="lg"
           fontWeight="700"
@@ -266,7 +287,7 @@ function Stat({ value, label }: { value: string; label: string }) {
         fontSize="28px"
         fontWeight="700"
         color="accent.500"
-        fontFamily="mono"
+        fontFamily="var(--font-geist-pixel-square)"
       >
         {value}
       </Text>

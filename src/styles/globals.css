@@ -9,8 +9,8 @@
 
 :root {
   /* V3 Bold - Pure black, sharp contrasts */
-  --color-bg: #000000;
-  --color-bg-elevated: #0A0A0A;
+  --color-bg: #0B0B0E;
+  --color-bg-elevated: #141418;
   --color-bg-subtle: #141414;
   --color-border: rgba(255, 255, 255, 0.08);
   --color-border-hover: rgba(255, 255, 255, 0.15);
@@ -21,13 +21,14 @@
   --color-text-muted: #666666;
 
   /* Accent - Bitcoin Orange */
-  --color-accent: #FF6B35;
-  --color-accent-light: #FF8A5C;
-  --color-accent-glow: rgba(255, 107, 53, 0.6);
+  --color-accent: #F05A28;
+  --color-accent-light: #F47A4E;
+  --color-accent-glow: rgba(240, 90, 40, 0.6);
+  --color-violet: #8C52E0;
 
   /* Status */
   --color-live: #22C55E;
-  --color-testnet: #FFFF00;
+  --color-testnet: #FAC882;
 
   /* Shadows */
   --shadow-glow: 0 0 100px var(--color-accent-glow);
@@ -62,13 +63,13 @@ body {
 
 /* Selection */
 ::selection {
-  background: var(--color-accent);
-  color: black;
+  background: var(--color-violet);
+  color: white;
 }
 
 /* Focus */
 :focus-visible {
-  outline: 1px solid var(--color-accent);
+  outline: 1px solid var(--color-violet);
   outline-offset: 2px;
 }
 
@@ -172,7 +173,7 @@ body {
 
 /* Gradient text */
 .gradient-text {
-  background: linear-gradient(135deg, #FF6B35 0%, #FF8A5C 100%);
+  background: linear-gradient(135deg, #F05A28 0%, #F47A4E 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;

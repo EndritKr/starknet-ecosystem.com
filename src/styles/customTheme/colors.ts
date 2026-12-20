@@ -1,10 +1,10 @@
 
-/** Premium Dark Theme with BTCFi Orange accent */
+/** Quantum dark theme: near-black base, rare orange accent, violet for interactions */
 const semanticTokens = {
   colors: {
     bg: {
-      primary: "#09090B",
-      secondary: "#18181B",
+      primary: "#0B0B0E",
+      secondary: "#141418",
       elevated: "#27272A",
       subtle: "rgba(255, 255, 255, 0.03)",
     },
@@ -16,31 +16,50 @@ const semanticTokens = {
     border: {
       default: "rgba(255, 255, 255, 0.06)",
       hover: "rgba(255, 255, 255, 0.12)",
-      focus: "#FF6B35",
+      focus: "#8C52E0",
     },
     status: {
       live: "#22C55E",
       liveBg: "rgba(34, 197, 94, 0.15)",
-      testnet: "#F59E0B",
-      testnetBg: "rgba(245, 158, 11, 0.15)",
+      testnet: "#FAC882",
+      testnetBg: "rgba(250, 200, 130, 0.15)",
     },
   },
 };
 
 const colorScales: Record<string, any> = {
-    // Orange accent (BTCFi aligned)
+    // Orange accent: kept rare (main CTA, key word, key numbers, NEW)
     accent: {
-      50: "rgba(255, 107, 53, 0.08)",
-      100: "rgba(255, 107, 53, 0.15)",
-      200: "rgba(255, 107, 53, 0.25)",
-      300: "#FDBA74",
-      400: "#FB923C",
-      500: "#FF6B35",
-      600: "#F85A20",
-      700: "#EA580C",
-      800: "#C2410C",
-      900: "#9A3412",
+      50: "rgba(240, 90, 40, 0.08)",
+      100: "rgba(240, 90, 40, 0.15)",
+      200: "rgba(240, 90, 40, 0.25)",
+      300: "#F9B08C",
+      400: "#F47A4E",
+      500: "#F05A28",
+      600: "#D94A1A",
+      700: "#B83C14",
+      800: "#8F2F10",
+      900: "#66220B",
     },
+    // Violet: interactions (hover, focus, selection, active states)
+    violet: {
+      50: "rgba(140, 82, 224, 0.08)",
+      100: "rgba(140, 82, 224, 0.15)",
+      200: "rgba(140, 82, 224, 0.3)",
+      300: "#B793F0",
+      400: "#A172EA",
+      500: "#8C52E0",
+      600: "#7540C4",
+      700: "#5C329B",
+      800: "#462878",
+      900: "#2A1A48",
+    },
+    // Cream: core of the nebula glow, testnet status
+    cream: {
+      500: "#FAC882",
+    },
+    // Near-black base used everywhere bg="black" is set
+    black: "#0B0B0E",
     // Category colors
     category: {
       100: "#3B82F6",
@@ -55,7 +74,7 @@ const colorScales: Record<string, any> = {
     },
     // Flat colors for avatars
     flat: {
-      100: "#FF6B35",
+      100: "#F05A28",
       200: "#3B82F6",
       300: "#8B5CF6",
       400: "#10B981",
@@ -67,23 +86,23 @@ const colorScales: Record<string, any> = {
     },
     // Primary scale
     primary: {
-      50: "rgba(255, 107, 53, 0.08)",
-      100: "rgba(255, 107, 53, 0.15)",
-      200: "rgba(255, 107, 53, 0.25)",
-      300: "#FDBA74",
-      400: "#FB923C",
-      500: "#FF6B35",
-      600: "#F85A20",
-      700: "#18181B",
-      800: "#27272A",
-      900: "#09090B",
+      50: "rgba(240, 90, 40, 0.08)",
+      100: "rgba(240, 90, 40, 0.15)",
+      200: "rgba(240, 90, 40, 0.25)",
+      300: "#F9B08C",
+      400: "#F47A4E",
+      500: "#F05A28",
+      600: "#D94A1A",
+      700: "#141418",
+      800: "#26262C",
+      900: "#0B0B0E",
     },
     brand: {
-      100: "rgba(255, 107, 53, 0.15)",
-      200: "rgba(255, 107, 53, 0.25)",
-      300: "#FDBA74",
-      400: "#FF6B35",
-      500: "#F85A20",
+      100: "rgba(240, 90, 40, 0.15)",
+      200: "rgba(240, 90, 40, 0.25)",
+      300: "#F9B08C",
+      400: "#F05A28",
+      500: "#D94A1A",
       600: "#EA580C",
       700: "#C2410C",
       800: "#9A3412",
@@ -135,9 +154,9 @@ const colorScales: Record<string, any> = {
       500: "#71717A",
       600: "#52525B",
       700: "#3F3F46",
-      800: "#27272A",
-      900: "#18181B",
-      950: "#09090B",
+      800: "#26262C",
+      900: "#141418",
+      950: "#0B0B0E",
     },
   };
 

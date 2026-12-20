@@ -48,14 +48,14 @@ const Card = {
         position: "relative",
         _hover: {
           transform: "translateY(-4px)",
-          borderColor: "accent.500",
-          boxShadow: "0 0 40px rgba(255, 107, 53, 0.15)",
+          borderColor: "violet.500",
+          boxShadow: "0 0 40px rgba(140, 82, 224, 0.15)",
         },
       },
     },
     featured: {
       container: {
-        bg: "linear-gradient(180deg, rgba(255, 107, 53, 0.1) 0%, rgba(255, 107, 53, 0.02) 100%)",
+        bg: "linear-gradient(180deg, rgba(240, 90, 40, 0.1) 0%, rgba(240, 90, 40, 0.02) 100%)",
         borderColor: "accent.500",
         borderWidth: "1px",
         _hover: {

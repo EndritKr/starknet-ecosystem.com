@@ -37,7 +37,7 @@ const ORGANIZATION_JSONLD = {
   name: "Starknet Ecosystem",
   url: SITE_URL,
   logo: `${SITE_URL}/favicon-32x32.png`,
-  sameAs: ["https://twitter.com/StarknetEco"],
+  sameAs: ["https://x.com/StarknetEco"],
 };
 
 const WEBSITE_JSONLD = {

@@ -7,8 +7,8 @@ const Tabs = {
         boxShadow: "none",
       },
       _selected: {
-        color: "accent.600",
-        borderColor: "accent.500",
+        color: "white",
+        borderColor: "violet.500",
       },
       _hover: {
         color: "text.primary",

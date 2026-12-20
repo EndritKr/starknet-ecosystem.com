@@ -85,7 +85,7 @@ function Drawer({ links, isOpen, onClose, localeLabels, currentLocale, onLocaleC
                     <Text
                       fontSize="11px"
                       color="gray.600"
-                      fontFamily="mono"
+                      fontFamily="var(--font-geist-pixel-square)"
                     >
                       {String(index + 1).padStart(2, "0")}
                     </Text>

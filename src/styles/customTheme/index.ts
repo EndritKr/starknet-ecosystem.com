@@ -17,7 +17,7 @@ const globalStyles: Styles = {
       fontFeatureSettings: "'ss01' on,'ss02' on,'cv01' on,'cv03' on",
     },
     "*::selection": {
-      bg: "accent.500",
+      bg: "violet.500",
       color: "white",
     },
   }),
@@ -44,8 +44,8 @@ const customTheme = extendTheme({
     md: "0 4px 12px rgba(0, 0, 0, 0.4)",
     lg: "0 8px 30px rgba(0, 0, 0, 0.5)",
     xl: "0 20px 50px rgba(0, 0, 0, 0.6)",
-    glow: "0 0 60px rgba(255, 107, 53, 0.4)",
-    "glow-sm": "0 0 20px rgba(255, 107, 53, 0.3)",
+    glow: "0 0 60px rgba(240, 90, 40, 0.4)",
+    "glow-sm": "0 0 20px rgba(240, 90, 40, 0.3)",
   },
   radii: {
     sm: "6px",

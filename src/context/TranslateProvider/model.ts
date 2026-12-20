@@ -10,6 +10,8 @@ export interface TranslateState {
   tokens: any;
   notFound: any;
   cookies: any;
+  // Starknet L1 page and home band (only en/fr translated for now, others fall back to English)
+  l1?: any;
 }
 
 export interface TranslateManagerState {

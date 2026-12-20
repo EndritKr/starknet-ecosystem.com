@@ -36,11 +36,12 @@ function ScrollToTopButton() {
       right={8}
       zIndex={50}
       size="md"
-      bg="accent.500"
+      bg="rgba(11, 11, 14, 0.9)"
       color="white"
+      border="1px solid"
+      borderColor="whiteAlpha.300"
       borderRadius="0"
-      _hover={{ bg: "accent.400" }}
-      boxShadow="0 4px 20px rgba(255, 107, 53, 0.3)"
+      _hover={{ borderColor: "violet.500", bg: "violet.50" }}
     />
   );
 }

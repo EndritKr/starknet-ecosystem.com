@@ -35,7 +35,7 @@ const zhCNTranslation: TranslateState = {
     hero_eyebrow: "Starknet 生态系统",
     hero_title_1: "构建",
     hero_title_2: "不可想象的。",
-    hero_description: "Bitcoin。隐私。完整性。数百个团队在高性能 ZK 生态系统上构建，专为扩展而设计。",
+    hero_description: "Bitcoin。隐私。后量子。数百个团队在高性能 ZK 生态系统上构建，专为扩展而设计。",
     explore_projects: "浏览项目",
     submit_project: "提交项目",
     scroll: "滚动",

@@ -35,7 +35,7 @@ const esTranslate: TranslateState = {
     hero_eyebrow: "Starknet Ecosystem",
     hero_title_1: "Construye",
     hero_title_2: "lo inimaginable.",
-    hero_description: "Bitcoin. Privacidad. Integridad. Cientos de equipos construyendo en un ecosistema ZK de alto rendimiento diseñado para escalar.",
+    hero_description: "Bitcoin. Privacidad. Post-cuántico. Cientos de equipos construyendo en un ecosistema ZK de alto rendimiento diseñado para escalar.",
     explore_projects: "Explorar proyectos",
     submit_project: "Enviar proyecto",
     scroll: "Scroll",

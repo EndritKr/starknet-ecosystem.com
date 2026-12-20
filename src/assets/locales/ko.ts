@@ -35,7 +35,7 @@ const koTranslate: TranslateState = {
     hero_eyebrow: "Starknet Ecosystem",
     hero_title_1: "상상 그 너머를",
     hero_title_2: "만들다.",
-    hero_description: "Bitcoin. 프라이버시. 무결성. 수백 개의 팀이 확장 가능한 고성능 ZK 생태계에서 빌딩 중입니다.",
+    hero_description: "Bitcoin. 프라이버시. 포스트 퀀텀. 수백 개의 팀이 확장 가능한 고성능 ZK 생태계에서 빌딩 중입니다.",
     explore_projects: "프로젝트 탐색",
     submit_project: "프로젝트 등록",
     scroll: "스크롤",

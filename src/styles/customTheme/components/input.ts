@@ -18,8 +18,8 @@ const Input = {
           borderColor: "whiteAlpha.200",
         },
         _focus: {
-          borderColor: "accent.500",
-          boxShadow: "0 0 0 3px rgba(255, 107, 53, 0.15)",
+          borderColor: "violet.500",
+          boxShadow: "0 0 0 3px rgba(140, 82, 224, 0.25)",
         },
       },
     },
@@ -37,8 +37,8 @@ const Input = {
           bg: "whiteAlpha.100",
         },
         _focus: {
-          borderColor: "accent.500",
-          boxShadow: "0 0 0 3px rgba(255, 107, 53, 0.15)",
+          borderColor: "violet.500",
+          boxShadow: "0 0 0 3px rgba(140, 82, 224, 0.25)",
         },
       },
     },

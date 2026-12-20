@@ -107,7 +107,7 @@ function Footer() {
                     color="gray.500"
                     transition="all 0.2s ease"
                     _hover={{
-                      borderColor: "accent.500",
+                      borderColor: "violet.500",
                       color: "accent.500",
                     }}
                   >

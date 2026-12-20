@@ -1,6 +1,9 @@
 import { Box, Flex, Grid, HStack, Text, VStack } from "@chakra-ui/layout";
 import { Button, Icon, Link as ChakraLink } from "@chakra-ui/react";
 import Head from "next/head";
+import HoverNebula from "../components/quantum/HoverNebula";
+import DecryptText from "../components/quantum/DecryptText";
+import PixelGlow from "../components/quantum/PixelGlow";
 import { useTranslate } from "../context/TranslateProvider";
 import {
   faSeedling,
@@ -40,9 +43,13 @@ function GrantCard({ grant }: { grant: GrantProgram }) {
       borderColor="whiteAlpha.100"
       bg="transparent"
       position="relative"
+      zIndex={0}
+      overflow="hidden"
+      role="group"
       _hover={{ borderColor: grant.color }}
       transition="border-color 0.2s ease"
     >
+      <HoverNebula seedKey={grant.name} />
       {/* Icon */}
       <Box
         w="48px"
@@ -74,7 +81,7 @@ function GrantCard({ grant }: { grant: GrantProgram }) {
         fontSize="32px"
         fontWeight="700"
         color={grant.color}
-        fontFamily="mono"
+        fontFamily="var(--font-geist-pixel-square)"
         mb={4}
       >
         {grant.amount}
@@ -147,9 +154,9 @@ function GrantCard({ grant }: { grant: GrantProgram }) {
 function QuickStat({ value, label, icon }: { value: string; label: string; icon: any }) {
   return (
     <HStack spacing={4} p={6} border="1px solid" borderColor="whiteAlpha.100">
-      <Icon as={FontAwesomeIcon} icon={icon} color="accent.500" boxSize={5} />
+      <Icon as={FontAwesomeIcon} icon={icon} color="gray.400" boxSize={5} />
       <VStack align="flex-start" spacing={0}>
-        <Text fontSize="24px" fontWeight="700" color="white" fontFamily="mono">
+        <Text fontSize="24px" fontWeight="700" color="white" fontFamily="var(--font-geist-pixel-square)">
           {value}
         </Text>
         <Text fontSize="12px" color="gray.500">
@@ -189,7 +196,7 @@ const GrantsPage: FC = () => {
       description:
         t.grants?.growth_description || "Significant non-dilutive funding for mature projects with live products and real traction. For teams ready to scale.",
       icon: faRocket,
-      color: "#FF6B35",
+      color: "#F05A28",
       requirements: [
         t.grants?.growth_req_1 || "Live product in production",
         t.grants?.growth_req_2 || "Significant on-chain usage",
@@ -235,7 +242,22 @@ const GrantsPage: FC = () => {
         />
         <meta property="og:type" content="website" />
       </Head>
-    <Box w="full" bg="black" minH="100vh" pt={32} pb={24}>
+    <Box w="full" bg="black" minH="100vh" pt={32} pb={24} position="relative" zIndex={0}>
+      {/* Pixel nebula glow behind the hero, unique per page */}
+      <PixelGlow
+        top={0}
+        right={0}
+        w={{ base: "100%", md: "60%" }}
+        h="640px"
+        zIndex={-1}
+        seed={23}
+        cell={10}
+        reach={0.6}
+        sx={{
+          maskImage: "linear-gradient(to bottom, black 45%, transparent)",
+          WebkitMaskImage: "linear-gradient(to bottom, black 45%, transparent)",
+        }}
+      />
       {/* Hero */}
       <Box px={{ base: 6, md: 12, lg: 24 }} mb={16}>
         <VStack spacing={6} align="start" maxW="800px">
@@ -262,7 +284,7 @@ const GrantsPage: FC = () => {
             {t.grants?.hero_title_1 || "Grants &"}
             <br />
             <Text as="span" color="accent.500">
-              {t.grants?.hero_title_2 || "Funding."}
+              <DecryptText text={t.grants?.hero_title_2 || "Funding."} delay={300} duration={1100} />
             </Text>
           </Text>
           <Text
@@ -288,7 +310,7 @@ const GrantsPage: FC = () => {
       {/* Grant Programs */}
       <Box px={{ base: 6, md: 12, lg: 24 }} mb={16}>
         <Flex align="center" gap={4} mb={6}>
-          <Box w="3px" h="24px" bg="accent.500" />
+          <Box w="8px" h="8px" bg="accent.500" />
           <Text
             fontSize="lg"
             fontWeight="700"
@@ -375,7 +397,7 @@ const GrantsPage: FC = () => {
               border="1px solid"
               borderColor="whiteAlpha.100"
               cursor="pointer"
-              _hover={{ borderColor: "accent.500" }}
+              _hover={{ borderColor: "violet.500" }}
               transition="border-color 0.2s ease"
             >
               <HStack justify="space-between" mb={3}>
@@ -389,14 +411,14 @@ const GrantsPage: FC = () => {
               </Text>
             </Box>
           </ChakraLink>
-          <ChakraLink href="https://www.starknet.io/community/" isExternal _hover={{ textDecoration: "none" }}>
+          <ChakraLink href="https://www.starknet.io/online-communities/" isExternal _hover={{ textDecoration: "none" }}>
             <Box
               p={6}
               h="full"
               border="1px solid"
               borderColor="whiteAlpha.100"
               cursor="pointer"
-              _hover={{ borderColor: "accent.500" }}
+              _hover={{ borderColor: "violet.500" }}
               transition="border-color 0.2s ease"
             >
               <HStack justify="space-between" mb={3}>

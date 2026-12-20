@@ -37,6 +37,12 @@ import { allProjects as staticProjects, type Project } from "../../data/ecosyste
 import type { Tag } from "../../data/tag";
 import { allEcosystemTags } from "../../data/tag";
 import { useTranslate } from "../context/TranslateProvider";
+import RoadToL1Section from "../components/l1/RoadToL1Section";
+import DecryptText from "../components/quantum/DecryptText";
+import { hashSeed } from "../components/quantum/nebula";
+import PixelGlow from "../components/quantum/PixelGlow";
+import PixelSkeleton from "../components/quantum/PixelSkeleton";
+import StatusPill from "../components/quantum/StatusPill";
 import { EcosystemApi } from "../services/ecosystem-api.service";
 import { ProjectAvatar } from "../components/project/ProjectAvatar";
 import {
@@ -76,8 +82,9 @@ function Pill({
       fontWeight="500"
       fontSize="13px"
       _hover={{
-        bg: isActive ? "white" : "whiteAlpha.100",
-        borderColor: isActive ? "white" : "whiteAlpha.400",
+        bg: isActive ? "white" : "violet.50",
+        borderColor: isActive ? "white" : "violet.500",
+        color: isActive ? "black" : "white",
       }}
       transition="all 0.2s ease"
     >
@@ -92,6 +99,18 @@ function Pill({
 }
 
 // Project Card - Bold, minimal
+// Numbered section kicker: "01 ——" in the pixel font
+function SectionKicker({ index }: { index: string }) {
+  return (
+    <Flex align="center" gap={3}>
+      <Text fontSize="14px" color="accent.500" fontFamily="var(--font-geist-pixel-square)">
+        {index}
+      </Text>
+      <Box w="40px" h="1px" bg="whiteAlpha.300" />
+    </Flex>
+  );
+}
+
 function ProjectCard({
   project,
   index,
@@ -102,18 +121,18 @@ function ProjectCard({
   locale: string;
 }) {
   const { t } = useTranslate();
+  const [hoverCount, setHoverCount] = useState(0);
 
+  // The whole card is clickable through an overlay link, so the social links
+  // inside are not nested in another <a> (invalid HTML, React warning).
   return (
-    <ChakraLink
-      href={`/${locale}/projects/${project.id}`}
-      _hover={{ textDecoration: "none" }}
-    >
+    <Box onMouseEnter={() => setHoverCount((c) => c + 1)}>
       <MotionBox
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, delay: index * 0.02 }}
         h="280px"
-        bg="transparent"
+        bg="#0F0F13"
         border="1px solid"
         borderColor="whiteAlpha.100"
         borderRadius="0"
@@ -123,18 +142,45 @@ function ProjectCard({
         overflow="hidden"
         role="group"
         _hover={{
-          borderColor: "accent.500",
+          borderColor: "violet.500",
           _before: { opacity: 1 },
         }}
         _before={{
           content: '""',
           position: "absolute",
           inset: 0,
-          bg: "linear-gradient(180deg, transparent 0%, rgba(255, 107, 53, 0.03) 100%)",
+          bg: "linear-gradient(180deg, transparent 0%, rgba(140, 82, 224, 0.05) 100%)",
           opacity: 0,
           transition: "opacity 0.3s ease",
         }}
       >
+        <ChakraLink
+          href={`/${locale}/projects/${project.id}`}
+          aria-label={project.name}
+          position="absolute"
+          inset={0}
+          zIndex={1}
+          _hover={{ textDecoration: "none" }}
+        />
+
+        {/* Project's own mini nebula, revealed on hover */}
+        <PixelGlow
+          top={0}
+          right={0}
+          w="65%"
+          h="70%"
+          seed={hashSeed(project.id)}
+          cell={6}
+          reach={0.9}
+          animate={false}
+          opacity={0}
+          transition="opacity 0.5s ease"
+          _groupHover={{ opacity: 1 }}
+          sx={{
+            maskImage: "radial-gradient(circle at 100% 0, black 20%, transparent 70%)",
+            WebkitMaskImage: "radial-gradient(circle at 100% 0, black 20%, transparent 70%)",
+          }}
+        />
         {/* Top section */}
         <Flex justify="space-between" align="flex-start" mb={6}>
           <ProjectAvatar
@@ -144,32 +190,10 @@ function ProjectCard({
           />
 
           {project.isLive && (
-            <Flex align="center" gap={2}>
-              <Box
-                w="6px"
-                h="6px"
-                borderRadius="full"
-                bg="#22C55E"
-                boxShadow="0 0 10px #22C55E"
-              />
-              <Text fontSize="10px" color="gray.500" textTransform="uppercase" letterSpacing="0.1em">
-                {t.common?.mainnet || "Mainnet"}
-              </Text>
-            </Flex>
+            <StatusPill color="#22C55E" glow label={t.common?.mainnet || "Mainnet"} />
           )}
           {!project.isLive && project.isTestnetLive && (
-            <Flex align="center" gap={2}>
-              <Box
-                w="6px"
-                h="6px"
-                borderRadius="full"
-                bg="#F59E0B"
-                boxShadow="0 0 10px #F59E0B"
-              />
-              <Text fontSize="10px" color="gray.500" textTransform="uppercase" letterSpacing="0.1em">
-                {t.common?.testnet || "Testnet"}
-              </Text>
-            </Flex>
+            <StatusPill color="#FAC882" label={t.common?.testnet || "Testnet"} />
           )}
         </Flex>
 
@@ -180,8 +204,9 @@ function ProjectCard({
           color="white"
           mb={2}
           letterSpacing="-0.02em"
+          position="relative"
         >
-          {project.name}
+          <DecryptText text={project.name} duration={500} trigger={hoverCount} skipInitial />
         </Text>
 
         {/* Tags */}
@@ -193,18 +218,21 @@ function ProjectCard({
               color="gray.500"
               textTransform="uppercase"
               letterSpacing="0.05em"
+              position="relative"
             >
               {tag.label}
             </Text>
           ))}
         </HStack>
 
-        {/* Bottom section - appears on hover */}
+        {/* Bottom section - appears on hover (above the overlay link) */}
         <Flex
           position="absolute"
           bottom={6}
           left={6}
           right={6}
+          zIndex={2}
+          pointerEvents="none"
           justify="space-between"
           align="center"
           opacity={0}
@@ -212,12 +240,12 @@ function ProjectCard({
           transition="all 0.3s ease"
           _groupHover={{ opacity: 1, transform: "translateY(0)" }}
         >
-          <HStack spacing={4}>
+          <HStack spacing={4} pointerEvents="auto">
             {project.network?.twitter && (
               <ChakraLink
                 href={project.network.twitter}
                 isExternal
-                onClick={(e) => e.stopPropagation()}
+                aria-label={`${project.name} on X`}
                 color="gray.500"
                 _hover={{ color: "white" }}
               >
@@ -228,7 +256,7 @@ function ProjectCard({
               <ChakraLink
                 href={project.network.github}
                 isExternal
-                onClick={(e) => e.stopPropagation()}
+                aria-label={`${project.name} on GitHub`}
                 color="gray.500"
                 _hover={{ color: "white" }}
               >
@@ -240,7 +268,7 @@ function ProjectCard({
           <Icon
             as={FontAwesomeIcon}
             icon={faUpRightFromSquare}
-            color="accent.500"
+            color="white"
             boxSize={4}
           />
         </Flex>
@@ -248,16 +276,18 @@ function ProjectCard({
         {/* Index number */}
         <Text
           position="absolute"
-          top={6}
+          bottom={6}
           right={6}
           fontSize="10px"
           color="whiteAlpha.300"
-          fontFamily="mono"
+          fontFamily="var(--font-geist-pixel-square)"
+          transition="opacity 0.3s ease"
+          _groupHover={{ opacity: 0 }}
         >
           {String(index + 1).padStart(3, "0")}
         </Text>
       </MotionBox>
-    </ChakraLink>
+    </Box>
   );
 }
 
@@ -266,16 +296,16 @@ function SkeletonCard() {
   return (
     <Box
       h="280px"
-      bg="transparent"
+      bg="#0F0F13"
       border="1px solid"
       borderColor="whiteAlpha.100"
       borderRadius="0"
       p={6}
       position="relative"
     >
-      <Box w="64px" h="64px" bg="whiteAlpha.100" mb={6} />
-      <Box w="60%" h="24px" bg="whiteAlpha.100" mb={3} />
-      <Box w="40%" h="16px" bg="whiteAlpha.050" />
+      <PixelSkeleton w="64px" h="64px" mb={6} />
+      <PixelSkeleton w="60%" h="24px" mb={3} />
+      <PixelSkeleton w="40%" h="16px" />
     </Box>
   );
 }
@@ -380,7 +410,7 @@ function EcosystemHighlights({
                     p={6}
                     border="1px solid"
                     borderColor="whiteAlpha.100"
-                    _hover={{ borderColor: "accent.500", bg: "whiteAlpha.025" }}
+                    _hover={{ borderColor: "violet.500", bg: "violet.50" }}
                     transition="border-color 0.2s ease, background 0.2s ease"
                     h="full"
                   >
@@ -537,16 +567,6 @@ const Home = () => {
       <meta property="og:type" content="website" />
     </Head>
     <Box w="full" bg="black" minH="100vh" position="relative" overflow="hidden">
-      {/* Grain overlay */}
-      <Box
-        position="fixed"
-        inset={0}
-        pointerEvents="none"
-        opacity={0.03}
-        zIndex={100}
-        className="noise-overlay"
-      />
-
       {/* Hero Section */}
       <Box
         minH="100vh"
@@ -556,21 +576,22 @@ const Home = () => {
         px={{ base: 6, md: 12, lg: 24 }}
         position="relative"
       >
-        {/* Background accent */}
-        <Box
-          position="absolute"
-          top="20%"
-          right="-10%"
-          w="600px"
-          h="600px"
-          borderRadius="full"
-          bg="accent.500"
-          filter="blur(200px)"
-          opacity={0.15}
-          pointerEvents="none"
+        {/* Pixel nebula glow (top-right corner) */}
+        <PixelGlow
+          top={0}
+          right={0}
+          w={{ base: "100%", md: "65%" }}
+          h="85%"
+          seed={5}
+          cell={10}
+          reach={0.62}
+          sx={{
+            maskImage: "linear-gradient(to bottom, black 55%, transparent)",
+            WebkitMaskImage: "linear-gradient(to bottom, black 55%, transparent)",
+          }}
         />
 
-        <VStack align="flex-start" spacing={8} maxW="1000px">
+        <VStack align="flex-start" spacing={8} maxW="1000px" position="relative">
           {/* Eyebrow */}
           <MotionFlex
             initial={{ opacity: 0, x: -20 }}
@@ -613,10 +634,10 @@ const Home = () => {
                 fontWeight="500"
                 letterSpacing="0"
                 sx={{
-                  textShadow: "1px 1px 0 rgba(232,121,42,0.3), 0 0 40px rgba(232,121,42,0.15)",
+                  textShadow: "1px 1px 0 rgba(240,90,40,0.3), 0 0 40px rgba(240,90,40,0.15)",
                 }}
               >
-                {t.common?.hero_title_2 || "unimaginable."}
+                <DecryptText text={t.common?.hero_title_2 || "unimaginable."} delay={400} duration={1400} />
               </Text>
             </Text>
           </MotionBox>
@@ -631,7 +652,7 @@ const Home = () => {
             maxW="600px"
             lineHeight="1.6"
           >
-            {t.common?.hero_description || "Bitcoin. Privacy. Integrity. Hundreds of teams shipping on a high-performance ZK ecosystem built to scale."}
+            {t.common?.hero_description || "Bitcoin. Privacy. Post-quantum. Hundreds of teams shipping on a high-performance ZK ecosystem built to scale."}
           </MotionText>
 
           {/* CTA */}
@@ -641,6 +662,7 @@ const Home = () => {
             transition={{ duration: 0.6, delay: 0.5 }}
             gap={4}
             pt={4}
+            flexWrap="wrap"
           >
             <Button
               size="lg"
@@ -758,6 +780,9 @@ const Home = () => {
         </HStack>
       </Box>
 
+      {/* Road to Starknet L1 */}
+      <RoadToL1Section locale={activeLocale} />
+
       {/* Ecosystem Highlights - Auto-scrolling carousel */}
       {!loading && allProjects.length > 0 && (
         <EcosystemHighlights allProjects={allProjects} locale={activeLocale} t={t} />
@@ -774,6 +799,7 @@ const Home = () => {
           gap={8}
         >
           <VStack align="flex-start" spacing={4}>
+            <SectionKicker index="01" />
             <Text
               fontSize={{ base: "36px", md: "48px" }}
               fontWeight="700"
@@ -781,9 +807,13 @@ const Home = () => {
               letterSpacing="-0.03em"
             >
               {t.common?.all_projects || "All Projects"}
+              <Text as="span" color="accent.500">.</Text>
             </Text>
             <Text fontSize="16px" color="gray.500">
-              {filteredProjectsCount >= 0 ? filteredProjectsCount : "..."} {t.common?.projects_building || "projects building the future"}
+              <Text as="span" color="white" fontFamily="var(--font-geist-pixel-square)">
+                {filteredProjectsCount >= 0 ? filteredProjectsCount : "..."}
+              </Text>{" "}
+              {t.common?.projects_building || "projects building the future"}
             </Text>
           </VStack>
 
@@ -807,7 +837,7 @@ const Home = () => {
                 _placeholder={{ color: "gray.600" }}
                 _hover={{ borderColor: "whiteAlpha.400" }}
                 _focus={{
-                  borderColor: "accent.500",
+                  borderColor: "violet.500",
                   boxShadow: "none",
                 }}
               />
@@ -986,7 +1016,7 @@ const Home = () => {
             <Text
               fontSize="12px"
               color="gray.500"
-              fontFamily="mono"
+              fontFamily="var(--font-geist-pixel-square)"
               display={{ base: "block", md: "none" }}
               minW="70px"
               textAlign="center"
@@ -1055,7 +1085,7 @@ const Home = () => {
         align={{ base: "flex-start", md: "center" }}
         direction={{ base: "column", md: "row" }}
         gap={6}
-        _hover={{ borderColor: "accent.500" }}
+        _hover={{ borderColor: "violet.500" }}
         transition="border-color 0.2s ease"
       >
         <VStack align="flex-start" spacing={2}>

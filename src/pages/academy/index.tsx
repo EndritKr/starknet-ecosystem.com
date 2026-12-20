@@ -1,6 +1,9 @@
 import { Box, Flex, Grid, HStack, Text, VStack } from "@chakra-ui/layout";
 import { Button, Icon, Link as ChakraLink } from "@chakra-ui/react";
 import Head from "next/head";
+import HoverNebula from "../../components/quantum/HoverNebula";
+import DecryptText from "../../components/quantum/DecryptText";
+import PixelGlow from "../../components/quantum/PixelGlow";
 import { useTranslate } from "../../context/TranslateProvider";
 import {
   faArrowRight,
@@ -49,14 +52,17 @@ function ResourceCard({
         border="1px solid"
         borderColor="whiteAlpha.100"
         position="relative"
+        zIndex={0}
+        overflow="hidden"
         cursor="pointer"
         role="group"
         _hover={{
-          borderColor: "accent.500",
+          borderColor: "violet.500",
           "& .card-arrow": { opacity: 1, transform: "translateX(0)" },
         }}
         transition="border-color 0.2s ease"
       >
+        <HoverNebula seedKey={title} />
         {/* Tag */}
         {tag && (
           <Text
@@ -84,7 +90,7 @@ function ResourceCard({
           border="1px solid"
           borderColor="whiteAlpha.200"
           color="gray.400"
-          _groupHover={{ borderColor: "accent.500", color: "accent.500" }}
+          _groupHover={{ borderColor: "violet.500", color: "accent.500" }}
           transition="all 0.2s ease"
         >
           <Icon as={FontAwesomeIcon} icon={icon} boxSize={5} />
@@ -119,7 +125,7 @@ function ResourceCard({
           transform="translateX(-10px)"
           transition="all 0.2s ease"
         >
-          <Icon as={FontAwesomeIcon} icon={faArrowRight} color="accent.500" />
+          <Icon as={FontAwesomeIcon} icon={faArrowRight} color="gray.400" />
         </Box>
       </Box>
     </ChakraLink>
@@ -188,7 +194,7 @@ const AcademyPage: FC = () => {
     {
       title: t.academy?.starknet_agent_title || "Starknet Agent",
       description: t.academy?.starknet_agent_desc || "AI-powered assistant that answers questions about Starknet and Cairo with source citations.",
-      href: "https://ask.starknet.io/",
+      href: "https://agent.starknet.io/",
       icon: faRobot,
       tag: t.academy?.starknet_agent_tag || "AI",
       featured: true,
@@ -196,7 +202,7 @@ const AcademyPage: FC = () => {
     {
       title: t.academy?.starklings_title || "Starklings",
       description: t.academy?.starklings_desc || "Learn Cairo through interactive exercises. Fix broken code, build understanding step by step.",
-      href: "https://starklings.app/",
+      href: "https://github.com/shramee/starklings",
       icon: faGraduationCap,
       tag: t.academy?.starklings_tag || "Exercises",
       featured: true,
@@ -204,7 +210,7 @@ const AcademyPage: FC = () => {
     {
       title: t.academy?.cairo_coder_title || "Cairo Coder",
       description: t.academy?.cairo_coder_desc || "AI-powered Cairo code generator. Use as an MCP server or integrate directly in your IDE.",
-      href: "https://www.cairo-coder.com/",
+      href: "https://github.com/KasarLabs/cairo-coder",
       icon: faRobot,
       tag: t.academy?.cairo_coder_tag || "AI",
       featured: true,
@@ -248,13 +254,13 @@ const AcademyPage: FC = () => {
     {
       title: t.academy?.starknet_devnet_title || "Starknet Devnet",
       description: t.academy?.starknet_devnet_desc || "Local testnet for rapid development.",
-      href: "https://0xspaceshard.github.io/starknet-devnet/",
+      href: "https://docs.swmansion.com/starknet-devnet/",
       icon: faCube,
     },
     {
       title: t.academy?.paymaster_title || "Paymaster",
       description: t.academy?.paymaster_desc || "Gasfree transactions. Let users pay fees in any token or sponsor gas entirely.",
-      href: "https://docs.avnu.fi/docs/paymaster/overview",
+      href: "https://docs.avnu.fi/docs/paymaster",
       icon: faGasPump,
     },
   ];
@@ -288,7 +294,7 @@ const AcademyPage: FC = () => {
     {
       title: t.academy?.modular_stack_title || "Modular Stack",
       description: t.academy?.modular_stack_desc || "Explore the modular infrastructure: consensus, DA, execution, proving.",
-      href: "https://www.starknet.io/modular/",
+      href: "https://www.starknet.io/modular-ecosystem/",
       icon: faShieldAlt,
       tag: t.academy?.modular_stack_tag || "Infrastructure",
     },
@@ -299,7 +305,7 @@ const AcademyPage: FC = () => {
     { name: "starknet.py", href: "https://starknetpy.readthedocs.io/" },
     { name: "starknet-rs", href: "https://github.com/xJonathanLEI/starknet-rs" },
     { name: "starknet.go", href: "https://github.com/NethermindEth/starknet.go" },
-    { name: "avnu SDK", href: "https://docs.avnu.fi/docs/swap-sdk/overview" },
+    { name: "avnu SDK", href: "https://docs.avnu.fi/docs/swap" },
   ];
 
   return (
@@ -311,7 +317,22 @@ const AcademyPage: FC = () => {
       <meta property="og:description" content={t.academy?.seo_description || "From zero to production on Starknet. Interactive tools, Cairo tutorials, and a clear path to shipping your first smart contract."} />
       <meta property="og:type" content="website" />
     </Head>
-    <Box w="full" bg="black" minH="100vh" pt={32} pb={24}>
+    <Box w="full" bg="black" minH="100vh" pt={32} pb={24} position="relative" zIndex={0}>
+      {/* Pixel nebula glow behind the hero, unique per page */}
+      <PixelGlow
+        top={0}
+        right={0}
+        w={{ base: "100%", md: "60%" }}
+        h="640px"
+        zIndex={-1}
+        seed={17}
+        cell={10}
+        reach={0.6}
+        sx={{
+          maskImage: "linear-gradient(to bottom, black 45%, transparent)",
+          WebkitMaskImage: "linear-gradient(to bottom, black 45%, transparent)",
+        }}
+      />
       {/* Hero Section */}
       <Box px={{ base: 6, md: 12, lg: 24 }} mb={20}>
         <VStack spacing={6} align="start" maxW="900px">
@@ -338,7 +359,7 @@ const AcademyPage: FC = () => {
             {t.academy?.hero_title_1 || "Learn to build"}
             <br />
             <Text as="span" color="accent.500">
-              {t.academy?.hero_title_2 || "the unimaginable."}
+              <DecryptText text={t.academy?.hero_title_2 || "the unimaginable."} delay={300} duration={1300} />
             </Text>
           </Text>
           <Text
@@ -362,11 +383,11 @@ const AcademyPage: FC = () => {
             p={{ base: 8, lg: 12 }}
             border="1px solid"
             borderColor="accent.500"
-            bg="rgba(232,121,42,0.04)"
+            bg="rgba(240,90,40,0.04)"
             position="relative"
             overflow="hidden"
             role="group"
-            _hover={{ bg: "rgba(232,121,42,0.08)" }}
+            _hover={{ bg: "rgba(240,90,40,0.08)" }}
             transition="background 0.2s ease"
           >
             {/* Background accent glow */}
@@ -576,7 +597,7 @@ const AcademyPage: FC = () => {
                   p={5}
                   border="1px solid"
                   borderColor="whiteAlpha.100"
-                  _hover={{ borderColor: "accent.500" }}
+                  _hover={{ borderColor: "violet.500" }}
                   transition="border-color 0.2s ease"
                 >
                   <Text fontSize="xs" color="accent.500" mb={2}>{t.academy?.roadmap || "ROADMAP"}</Text>
@@ -597,7 +618,7 @@ const AcademyPage: FC = () => {
                   p={5}
                   border="1px solid"
                   borderColor="whiteAlpha.100"
-                  _hover={{ borderColor: "accent.500" }}
+                  _hover={{ borderColor: "violet.500" }}
                   transition="border-color 0.2s ease"
                 >
                   <Text fontSize="xs" color="gray.500" mb={2}>{t.academy?.blog || "BLOG"}</Text>
@@ -641,7 +662,7 @@ const AcademyPage: FC = () => {
               <Text fontSize="13px" color="gray.600" mb={4}>
                 {t.academy?.need_help || "Need help? Ask the AI assistant."}
               </Text>
-              <ChakraLink href="https://ask.starknet.io/" isExternal>
+              <ChakraLink href="https://agent.starknet.io/" isExternal>
                 <Button
                   w="full"
                   h="48px"

@@ -33,6 +33,8 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Head from "next/head";
 import type { FC } from "react";
 import { useEffect, useState, useMemo } from "react";
+import DecryptText from "../components/quantum/DecryptText";
+import PixelGlow from "../components/quantum/PixelGlow";
 import { useTranslate } from "../context/TranslateProvider";
 
 interface Token {
@@ -85,7 +87,7 @@ function truncateAddress(address: string): string {
 }
 
 // Mini Sparkline Chart
-function MiniChart({ data, color = "#FF6B35", width = 100, height = 32 }: { data: { value: number }[]; color?: string; width?: number; height?: number }) {
+function MiniChart({ data, color = "#F05A28", width = 100, height = 32 }: { data: { value: number }[]; color?: string; width?: number; height?: number }) {
   if (!data || data.length === 0) return null;
   const values = data.map((d) => d.value);
   const min = Math.min(...values);
@@ -119,7 +121,7 @@ function InfoTagBadge({ tag, color }: { tag: string; color: string }) {
 function TagBadge({ tag }: { tag: string }) {
   const colors: Record<string, string> = {
     Verified: "#22C55E",
-    AVNU: "#FF6B35",
+    AVNU: "#F05A28",
     Community: "#00BFFF",
     Unruggable: "#9B59B6",
   };
@@ -174,7 +176,7 @@ function TokenListItem({ token, isSelected, onClick }: { token: Token; isSelecte
         </VStack>
       </HStack>
       <VStack spacing={0} align="flex-end">
-        <Text fontSize="13px" fontWeight="600" color="white" fontFamily="mono">{formatPrice(price)}</Text>
+        <Text fontSize="13px" fontWeight="600" color="white" fontFamily="var(--font-geist-pixel-square)">{formatPrice(price)}</Text>
         {change24h !== undefined && (
           <HStack spacing={1}>
             <Icon as={FontAwesomeIcon} icon={isPositive ? faArrowUp : faArrowDown} color={isPositive ? "#22C55E" : "#FF4444"} boxSize={2} />
@@ -195,7 +197,7 @@ function StatRow({ label, value, subValue, icon }: { label: string; value: strin
         <Text fontSize="13px" color="gray.400">{label}</Text>
       </HStack>
       <VStack spacing={0} align="flex-end">
-        <Text fontSize="14px" fontWeight="600" color="white" fontFamily="mono">{value}</Text>
+        <Text fontSize="14px" fontWeight="600" color="white" fontFamily="var(--font-geist-pixel-square)">{value}</Text>
         {subValue && <Text fontSize="11px" color="gray.500">{subValue}</Text>}
       </VStack>
     </Flex>
@@ -215,7 +217,7 @@ const TokensPage: FC = () => {
     { name: "Verified", color: "#22C55E", description: t.tokens?.tag_verified_desc || "Manually verified by the avnu team" },
     { name: "Community", color: "#00BFFF", description: t.tokens?.tag_community_desc || "Community-submitted and reviewed" },
     { name: "Unruggable", color: "#9B59B6", description: t.tokens?.tag_unruggable_desc || "Deployed via Unruggable Meme framework" },
-    { name: "avnu", color: "#FF6B35", description: t.tokens?.tag_avnu_desc || "Featured tokens with high liquidity" },
+    { name: "avnu", color: "#F05A28", description: t.tokens?.tag_avnu_desc || "Featured tokens with high liquidity" },
   ];
 
   const integrators = [
@@ -317,7 +319,22 @@ const TokensPage: FC = () => {
       />
       <meta property="og:type" content="website" />
     </Head>
-    <Box w="full" bg="black" minH="100vh" pt={32} pb={24}>
+    <Box w="full" bg="black" minH="100vh" pt={32} pb={24} position="relative" zIndex={0}>
+      {/* Pixel nebula glow behind the hero, unique per page */}
+      <PixelGlow
+        top={0}
+        right={0}
+        w={{ base: "100%", md: "60%" }}
+        h="640px"
+        zIndex={-1}
+        seed={29}
+        cell={10}
+        reach={0.6}
+        sx={{
+          maskImage: "linear-gradient(to bottom, black 45%, transparent)",
+          WebkitMaskImage: "linear-gradient(to bottom, black 45%, transparent)",
+        }}
+      />
       {/* Hero */}
       <Box px={{ base: 6, md: 12, lg: 24 }} mb={16}>
         <VStack spacing={6} align="start" maxW="800px">
@@ -328,7 +345,7 @@ const TokensPage: FC = () => {
             </Text>
           </Flex>
           <Text as="h1" fontSize={{ base: "36px", md: "56px", lg: "72px" }} fontWeight="700" color="white" lineHeight="0.95" letterSpacing="-0.04em">
-            {t.tokens?.hero_title_1 || "Token"}<br /><Text as="span" color="accent.500">{t.tokens?.hero_title_2 || "Directory."}</Text>
+            {t.tokens?.hero_title_1 || "Token"}<br /><Text as="span" color="accent.500"><DecryptText text={t.tokens?.hero_title_2 || "Directory."} delay={300} duration={1100} /></Text>
           </Text>
           <Text fontSize={{ base: "16px", md: "18px" }} color="gray.500" maxW="600px" lineHeight="1.7">
             {t.tokens?.hero_description || "A trusted token directory for Starknet. Community-curated and ecosystem-reviewed for wallets, DEXs, and dApps."}
@@ -369,7 +386,7 @@ const TokensPage: FC = () => {
       {/* TOKEN EXPLORER */}
       <Box px={{ base: 6, md: 12, lg: 24 }} mb={16}>
         <Flex align="center" gap={4} mb={6}>
-          <Box w="3px" h="24px" bg="accent.500" />
+          <Box w="8px" h="8px" bg="accent.500" />
           <Text fontSize="lg" fontWeight="700" color="white">{t.tokens?.token_explorer || "Token Explorer"}</Text>
         </Flex>
 
@@ -384,7 +401,7 @@ const TokensPage: FC = () => {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               bg="whiteAlpha.050" border="1px solid" borderColor="whiteAlpha.100" borderRadius="0"
-              color="white" fontSize="13px" _placeholder={{ color: "gray.500" }} _focus={{ borderColor: "accent.500", boxShadow: "none" }}
+              color="white" fontSize="13px" _placeholder={{ color: "gray.500" }} _focus={{ borderColor: "violet.500", boxShadow: "none" }}
             />
           </InputGroup>
           <Box
@@ -470,7 +487,7 @@ const TokensPage: FC = () => {
                   </Flex>
 
                   <HStack align="baseline" spacing={3} flexWrap="wrap">
-                    <Text fontSize="28px" fontWeight="700" color="white" fontFamily="mono">{formatPrice(selectedToken.starknet?.usd || selectedToken.global?.usd)}</Text>
+                    <Text fontSize="28px" fontWeight="700" color="white" fontFamily="var(--font-geist-pixel-square)">{formatPrice(selectedToken.starknet?.usd || selectedToken.global?.usd)}</Text>
                     {selectedToken.starknet?.usdPriceChangePercentage24h !== undefined && (
                       <HStack spacing={1}>
                         <Icon as={FontAwesomeIcon} icon={selectedToken.starknet.usdPriceChangePercentage24h >= 0 ? faArrowUp : faArrowDown} color={selectedToken.starknet.usdPriceChangePercentage24h >= 0 ? "#22C55E" : "#FF4444"} boxSize={3} />
@@ -483,7 +500,7 @@ const TokensPage: FC = () => {
 
                   <Box p={3} bg="whiteAlpha.050" border="1px solid" borderColor="whiteAlpha.100">
                     <Flex justify="space-between" align="center">
-                      <Text fontSize="12px" color="accent.500" fontFamily="mono">{truncateAddress(selectedToken.address)}</Text>
+                      <Text fontSize="12px" color="accent.500" fontFamily="var(--font-geist-pixel-square)">{truncateAddress(selectedToken.address)}</Text>
                       <HStack spacing={2}>
                         <Tooltip label={copied ? "Copied!" : "Copy"} placement="top">
                           <Button size="xs" variant="ghost" color="gray.400" _hover={{ color: "white" }} onClick={() => copyAddress(selectedToken.address)}>
@@ -533,7 +550,7 @@ const TokensPage: FC = () => {
         <Text fontSize="11px" fontWeight="600" color="gray.500" textTransform="uppercase" letterSpacing="0.1em" mb={4}>{t.tokens?.api_endpoint || "API Endpoint"}</Text>
         <Box p={6} bg="whiteAlpha.025" border="1px solid" borderColor="whiteAlpha.100">
           <HStack justify="space-between" flexWrap="wrap" gap={4}>
-            <Code bg="transparent" color="accent.500" fontSize={{ base: "12px", md: "14px" }} fontFamily="mono" p={0}>
+            <Code bg="transparent" color="accent.500" fontSize={{ base: "12px", md: "14px" }} fontFamily="var(--font-geist-pixel-square)" p={0}>
               GET {apiEndpoint}
             </Code>
             <ChakraLink href={apiEndpoint} isExternal>
@@ -552,7 +569,7 @@ const TokensPage: FC = () => {
       {/* Token Tags */}
       <Box px={{ base: 6, md: 12, lg: 24 }} mb={16}>
         <Flex align="center" gap={4} mb={6}>
-          <Box w="3px" h="24px" bg="accent.500" />
+          <Box w="8px" h="8px" bg="accent.500" />
           <Text fontSize="lg" fontWeight="700" color="white" letterSpacing="-0.02em">{t.tokens?.verification_tags || "Verification Tags"}</Text>
         </Flex>
         <Grid templateColumns={{ base: "1fr", md: "repeat(2, 1fr)", lg: "repeat(4, 1fr)" }} gap={0}>
@@ -577,23 +594,23 @@ const TokensPage: FC = () => {
       {/* How It Works */}
       <Box px={{ base: 6, md: 12, lg: 24 }} mb={16}>
         <Flex align="center" gap={4} mb={6}>
-          <Box w="3px" h="24px" bg="accent.500" />
+          <Box w="8px" h="8px" bg="accent.500" />
           <Text fontSize="lg" fontWeight="700" color="white" letterSpacing="-0.02em">{t.tokens?.how_it_works || "How It Works"}</Text>
         </Flex>
         <Box border="1px solid" borderColor="whiteAlpha.100">
           <Grid templateColumns={{ base: "1fr", md: "repeat(3, 1fr)" }} gap={0}>
             <Box p={8} borderRight={{ base: "none", md: "1px solid" }} borderColor="whiteAlpha.100">
-              <Text fontSize="48px" fontWeight="700" color="whiteAlpha.100" fontFamily="mono" mb={4}>01</Text>
+              <Text fontSize="48px" fontWeight="700" color="whiteAlpha.100" fontFamily="var(--font-geist-pixel-square)" mb={4}>01</Text>
               <Text fontSize="lg" fontWeight="600" color="white" mb={2}>{t.tokens?.step_1_title || "Submit"}</Text>
               <Text fontSize="14px" color="gray.500" lineHeight="1.6">{t.tokens?.step_1_desc || "Projects submit token details via community.avnu.fi with contract address, metadata, and logo."}</Text>
             </Box>
             <Box p={8} borderRight={{ base: "none", md: "1px solid" }} borderColor="whiteAlpha.100">
-              <Text fontSize="48px" fontWeight="700" color="whiteAlpha.100" fontFamily="mono" mb={4}>02</Text>
+              <Text fontSize="48px" fontWeight="700" color="whiteAlpha.100" fontFamily="var(--font-geist-pixel-square)" mb={4}>02</Text>
               <Text fontSize="lg" fontWeight="600" color="white" mb={2}>{t.tokens?.step_2_title || "Review"}</Text>
               <Text fontSize="14px" color="gray.500" lineHeight="1.6">{t.tokens?.step_2_desc || "Community and avnu team review submissions. Verified tokens get the green checkmark."}</Text>
             </Box>
             <Box p={8}>
-              <Text fontSize="48px" fontWeight="700" color="whiteAlpha.100" fontFamily="mono" mb={4}>03</Text>
+              <Text fontSize="48px" fontWeight="700" color="whiteAlpha.100" fontFamily="var(--font-geist-pixel-square)" mb={4}>03</Text>
               <Text fontSize="lg" fontWeight="600" color="white" mb={2}>{t.tokens?.step_3_title || "Propagate"}</Text>
               <Text fontSize="14px" color="gray.500" lineHeight="1.6">{t.tokens?.step_3_desc || "Verified tokens automatically appear across wallets and dApps using the avnu Token API."}</Text>
             </Box>
@@ -605,7 +622,7 @@ const TokensPage: FC = () => {
       <Box px={{ base: 6, md: 12, lg: 24 }}>
         <Box p={8} border="1px solid" borderColor="whiteAlpha.100" bg="whiteAlpha.025">
           <HStack spacing={3} mb={4}>
-            <Icon as={FontAwesomeIcon} icon={faShieldAlt} color="accent.500" boxSize={5} />
+            <Icon as={FontAwesomeIcon} icon={faShieldAlt} color="gray.400" boxSize={5} />
             <Text fontSize="lg" fontWeight="600" color="white">{t.tokens?.why_matters_title || "Why This Matters"}</Text>
           </HStack>
           <Text fontSize="14px" color="gray.400" lineHeight="1.7" mb={6}>

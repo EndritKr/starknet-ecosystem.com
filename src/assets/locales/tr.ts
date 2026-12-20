@@ -36,7 +36,7 @@ const trTranslate: TranslateState = {
     hero_eyebrow: "Starknet Ekosistemi",
     hero_title_1: "İmkansızı",
     hero_title_2: "inşa et.",
-    hero_description: "Bitcoin. Gizlilik. Bütünlük. Ölçeklenebilir, yüksek performanslı bir ZK ekosistemi üzerinde yüzlerce ekip çalışıyor.",
+    hero_description: "Bitcoin. Gizlilik. Kuantum sonrası. Ölçeklenebilir, yüksek performanslı bir ZK ekosistemi üzerinde yüzlerce ekip çalışıyor.",
     explore_projects: "Projeleri Keşfet",
     submit_project: "Proje Ekle",
     scroll: "Kaydır",

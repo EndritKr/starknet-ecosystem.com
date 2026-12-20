@@ -35,7 +35,7 @@ const jaTranslate: TranslateState = {
     hero_eyebrow: "Starknet Ecosystem",
     hero_title_1: "想像を超える",
     hero_title_2: "未来を創る。",
-    hero_description: "Bitcoin。プライバシー。インテグリティ。数百のチームが、スケールのために設計された高性能ZKエコシステム上で開発を進めています。",
+    hero_description: "Bitcoin。プライバシー。耐量子。数百のチームが、スケールのために設計された高性能ZKエコシステム上で開発を進めています。",
     explore_projects: "プロジェクトを探す",
     submit_project: "プロジェクトを登録",
     scroll: "スクロール",
