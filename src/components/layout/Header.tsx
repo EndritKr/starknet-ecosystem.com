@@ -233,6 +233,7 @@ function Header() {
 
   const navLinks = [
     { href: `/${locale}`, label: t.header?.explore || "Explore", path: "/" },
+    { href: `/${locale}/l1`, label: t.header?.l1 || "Starknet L1", path: "/l1", isNew: true },
     { href: `/${locale}/academy`, label: t.header?.build || "Build", path: "/academy" },
     { href: `/${locale}/grants`, label: t.header?.grants || "Grants", path: "/grants" },
     { href: `/${locale}/metrics`, label: t.header?.metrics || "Metrics", path: "/metrics" },
@@ -371,7 +372,7 @@ function Header() {
         </Link>
 
         {/* Center nav */}
-        <Hide below="lg">
+        <Hide below="xl">
           <HStack spacing={0}>
             {navLinks.map((link) => {
               const isActive = pathname === link.path;
@@ -392,9 +393,23 @@ function Header() {
                       _groupHover={{ color: "white" }}
                       textTransform="uppercase"
                       letterSpacing="0.05em"
+                      whiteSpace="nowrap"
                     >
                       {link.label}
                     </Text>
+                    {/* Small orange dot to flag a new section */}
+                    {link.isNew && (
+                      <Box
+                        position="absolute"
+                        top="6px"
+                        right="8px"
+                        w="5px"
+                        h="5px"
+                        borderRadius="full"
+                        bg="accent.500"
+                        boxShadow="0 0 6px rgba(240, 90, 40, 0.8)"
+                      />
+                    )}
                     {/* Active indicator */}
                     <Box
                       position="absolute"
@@ -550,7 +565,7 @@ function Header() {
             </Link>
           </Hide>
 
-          <Show below="lg">
+          <Show below="xl">
             <IconButton
               aria-label="Open menu"
               icon={<FontAwesomeIcon icon={faBars} />}
@@ -563,6 +578,7 @@ function Header() {
             <Drawer
               links={[
                 { href: `/${locale}`, label: t.header?.explore || "Explore" },
+                { href: `/${locale}/l1`, label: t.header?.l1 || "Starknet L1" },
                 { href: `/${locale}/academy`, label: t.header?.build || "Build" },
                 { href: `/${locale}/grants`, label: t.header?.grants || "Grants" },
                 { href: `/${locale}/metrics`, label: t.header?.metrics || "Metrics" },
